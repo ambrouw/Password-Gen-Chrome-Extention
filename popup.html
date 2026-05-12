@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Générateur de mots de passe</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+
+    <header class="header">
+      <div class="header-icon">&#128272;</div>
+      <h1>GÉNÉRATEUR</h1>
+      <p class="subtitle">de mots de passe</p>
+    </header>
+
+    <section class="section-title">Créer votre mot de passe</section>
+
+    <form id="passwordForm" autocomplete="off">
+
+      
+      <div class="option-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="include_digits" checked>
+          <span class="check-box"></span>
+          <span class="label-text">
+            Avec des chiffres
+            <span class="chars">[123&#8230;]</span>
+          </span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="include_lowercase" checked>
+          <span class="check-box"></span>
+          <span class="label-text">
+            Avec des lettres minuscules
+            <span class="chars">[abc&#8230;]</span>
+          </span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="include_uppercase" checked>
+          <span class="check-box"></span>
+          <span class="label-text">
+            Avec des lettres majuscules
+            <span class="chars">[ABC&#8230;]</span>
+          </span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="include_special">
+          <span class="check-box"></span>
+          <span class="label-text">Avec des caractères spéciaux</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="exclude_similar" checked>
+          <span class="check-box"></span>
+          <span class="label-text">
+            Exclure les caractères similaires
+            <span class="chars">[oO0lI1]</span>
+          </span>
+        </label>
+      </div>
+
+
+      <div class="custom-row">
+        <label for="custom_characters" class="custom-label">Caractères personnalisés :</label>
+        <input
+          type="text"
+          id="custom_characters"
+          class="custom-input"
+          placeholder="Ex : @#!%&#8230;"
+          maxlength="128"
+          spellcheck="false"
+        >
+      </div>
+
+      <div class="number-group">
+        <div class="number-row">
+          <input type="number" id="password_length" class="number-input" value="14" min="4" max="512">
+          <label for="password_length" class="number-label">Nombre de caractères</label>
+        </div>
+        <div class="number-row">
+          <input type="number" id="quantity" class="number-input" value="1" min="1" max="30">
+          <label for="quantity" class="number-label">Nombre de mots de passe</label>
+        </div>
+      </div>
+
+      <div id="errorMsg" class="error-msg" hidden></div>
+
+      <button type="submit" class="btn-primary">Créer votre mot de passe</button>
+
+    </form>
+
+    <div class="quick-copy-section">
+      <div class="quick-copy-header">
+        <span class="section-title">Copier rapidement</span>
+        <span class="quick-copy-hint">si l'icône ne s'affiche pas sur le site</span>
+      </div>
+      <div class="quick-copy-row">
+        <input type="text" id="quickPassword" class="quick-password-display"
+               readonly placeholder="—" spellcheck="false">
+        <button type="button" id="quickCopyBtn" class="btn-quick">
+          Générer &amp; Copier
+        </button>
+      </div>
+    </div>
+
+    <div id="results" class="results" hidden>
+      <div class="results-header">
+        <span class="results-title">Vos mots de passe</span>
+        <button id="copyAllBtn" class="btn-copy-all" title="Copier tous les mots de passe">
+          Copier tout
+        </button>
+      </div>
+      <ul id="passwordList" class="password-list"></ul>
+    </div>
+
+  </div>
+
+  <script src="generator.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
